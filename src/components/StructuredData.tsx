@@ -32,7 +32,7 @@ export function StructuredData() {
         '@type': 'Product',
         name: p.name,
         description: p.description,
-        image: p.images.map((i) => `${site}${i.base}-720.webp`),
+        ...(p.images.length ? { image: p.images.map((i) => `${site}${i.base}-720.webp`) } : {}),
         brand: { '@type': 'Brand', name: business.brandName },
         ...(isOrderable(p) && !env.demoMode
           ? {

@@ -6,6 +6,9 @@
 }
 .product-card.accent-chocolate { --disc: var(--chocolate); }
 .product-card.accent-piedra { --disc: #d8ccb6; }
+.product-card.accent-caramelo { --disc: var(--caramelo); }
+.pc-placeholder { position: relative; width: 40%; height: auto; margin-top: 8%; opacity: 0.95; filter: brightness(0) invert(1) sepia(0.25); }
+.pc-photo-note { position: absolute; bottom: 0.9rem; font-size: 0.8rem; font-weight: 600; color: var(--fg-soft); }
 @media (hover: hover) {
   .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
   .product-card:hover .pc-img { transform: scale(1.06) rotate(-4deg); }
@@ -54,7 +57,7 @@
   font-weight: 600; font-size: 0.85rem; padding: 0.4rem 0.75rem; border-radius: 999px; animation: pc-pop 400ms var(--ease-spring);
 }
 @keyframes pc-pop { from { transform: scale(0.6); opacity: 0; } }
-.pc-actions { display: flex; gap: 0.6rem; }
-.pc-add { flex: 1; }
+.pc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.pc-add { flex: 1 1 8.5rem; min-width: 0; }
 .pc-add.is-added { --btn-bg: #2f6b47; }
 .pc-why { font-size: 0.86rem; color: var(--fg-soft); }

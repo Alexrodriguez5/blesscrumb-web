@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset';
 import { useEffect, useRef, useState } from 'react';
 import { business } from '../config/business';
 import { env } from '../config/env';
@@ -105,10 +106,10 @@ export function CartDrawer() {
                 <ul className="cd-lines">
                   {summary.lines.map((l) => (
                     <li key={l.product.id} className="cd-line">
-                      <img src={`${l.product.images[0]?.base}-400.webp`} width={72} height={72} alt="" />
+                      <img src={l.product.images[0] ? `${l.product.images[0].base}-400.webp` : asset('brand/icono-galleta.svg')} width={72} height={72} alt="" />
                       <div className="cd-line-info">
                         <p className="cd-line-name">{l.product.name}</p>
-                        <p className="cd-line-unit">{formatCOP(l.product.priceCOP)} c/u · relleno de arequipe</p>
+                        <p className="cd-line-unit">{formatCOP(l.product.priceCOP)} c/u · {l.product.filling ? `relleno de ${l.product.filling.toLowerCase()}` : 'sin relleno'}</p>
                         <div className="cd-line-ctrl">
                           <QuantityStepper
                             size="s"

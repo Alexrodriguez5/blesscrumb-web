@@ -25,8 +25,8 @@ export interface Product {
   /** Frase corta para la tarjeta. */
   tagline: string;
   description: string;
-  /** Relleno. Hoy las tres galletas llevan arequipe. */
-  filling: string;
+  /** Relleno. Las tres galletas de chocolate/Oreo llevan arequipe; `null` = sin relleno (avena). */
+  filling: string | null;
   /** Ingrediente que diferencia la galleta (no es el relleno). */
   highlight: string;
   /** Precio por unidad en pesos colombianos. `null` = sin precio: no se puede pedir. */
@@ -34,7 +34,7 @@ export interface Product {
   availability: Availability;
   images: ProductImage[];
   /** Color de acento de la tarjeta (token de la paleta oficial). */
-  accent: 'tinta' | 'chocolate' | 'piedra';
+  accent: 'tinta' | 'chocolate' | 'piedra' | 'caramelo';
   /** Secuencia opcional de fotos 360° (≥ 12 cuadros) para la vista giratoria. */
   spinFrames?: string[];
 }

@@ -2,8 +2,9 @@ import { asset } from '../lib/asset';
 import type { Product } from './types';
 
 /**
- * CATÁLOGO OFICIAL · Las tres galletas que BlessCrumb vende hoy.
- * Las tres llevan RELLENO DE AREQUIPE. El chocolate negro, el
+ * CATÁLOGO OFICIAL · Las galletas que BlessCrumb vende hoy.
+ * Oreo, chocolate negro y chocolate blanco llevan RELLENO DE AREQUIPE.
+ * La de avena NO lleva relleno. El chocolate negro, el
  * chocolate blanco y la Oreo son la masa y la decoración, no el relleno.
  *
  * PRECIOS: escribe el valor en pesos (sin puntos) en `priceCOP`.
@@ -63,5 +64,20 @@ export const products: Product[] = [
       { base: asset('images/products/white-2'), alt: 'Galleta White Chocolate & Arequipe dorada con chocolate blanco encima' },
       { base: asset('images/products/white-1'), alt: 'Galleta White Chocolate & Arequipe con trozos de chocolate blanco en el borde' },
     ],
+  },
+  {
+    id: 'avena',
+    category: 'galletas',
+    name: 'Avena',
+    tagline: 'La clásica de siempre.',
+    description: 'Galleta artesanal de avena, sin relleno.',
+    filling: null,
+    highlight: 'Hecha con avena',
+    priceCOP: 4000,
+    availability: 'available',
+    accent: 'caramelo',
+    // Aún no hay foto real de la galleta de avena: la tarjeta muestra el ícono
+    // oficial de galleta. Cuando haya foto, agrega aquí avena-1 (400 y 720).
+    images: [],
   },
 ];

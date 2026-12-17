@@ -76,7 +76,7 @@ describe('flujo completo de compra', () => {
     render(<Shop catalog={products.map((p) => ({ ...p, priceCOP: null }))} />);
     const btns = screen.getAllByRole('button', { name: /Agregar$/ });
     btns.forEach((b) => expect((b as HTMLButtonElement).disabled).toBe(true));
-    expect(screen.getAllByText('Precio por confirmar')).toHaveLength(3);
+    expect(screen.getAllByText('Precio por confirmar')).toHaveLength(products.length);
     await user.click(btns[0]!);
     expect(screen.getByRole('button', { name: /Tu pedido 0 galletas/ })).toBeTruthy();
   });

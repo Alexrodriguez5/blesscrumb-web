@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset';
 import { useRef, useState } from 'react';
 import { isOrderable, type Product } from '../catalog';
 import { business } from '../config/business';
@@ -50,6 +51,12 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
             decoding="async"
           />
         )}
+        {!current && (
+          <>
+            <img ref={imgRef} className="pc-placeholder" src={asset('brand/icono-galleta.svg')} width={160} height={160} alt="" aria-hidden="true" loading="lazy" />
+            <span className="pc-photo-note">Foto muy pronto</span>
+          </>
+        )}
         <span className={`pc-badge ${soldOut ? 'is-out' : ''}`}>{soldOut ? 'Agotada por hoy' : noPrice ? 'Muy pronto' : 'Disponible'}</span>
         {product.images.length > 1 && (
           <div className="pc-dots" role="group" aria-label={`Fotos de ${product.name}`}>
@@ -69,7 +76,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
 
       <div className="pc-body">
         <ul className="pc-tags" aria-label="Características">
-          <li className="tag-fill">Relleno de {product.filling.toLowerCase()}</li>
+          <li className="tag-fill">{product.filling ? `Relleno de ${product.filling.toLowerCase()}` : 'Sin relleno'}</li>
           <li>{product.highlight}</li>
         </ul>
         <h3 id={titleId} className="pc-name">

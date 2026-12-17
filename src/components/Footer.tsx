@@ -34,6 +34,7 @@ export function Footer({ base = '' }: { base?: string }) {
             <li><a href={`${base}#galletas`}>Oreo &amp; Arequipe</a></li>
             <li><a href={`${base}#galletas`}>Dark Chocolate &amp; Arequipe</a></li>
             <li><a href={`${base}#galletas`}>White Chocolate &amp; Arequipe</a></li>
+            <li><a href={`${base}#galletas`}>Avena</a></li>
             <li><a href={`${base}#secreto`}>El secreto está en el centro</a></li>
           </ul>
         </nav>

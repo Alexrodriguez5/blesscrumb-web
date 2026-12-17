@@ -13,7 +13,7 @@ export function Catalog() {
         <div className="section-head catalog-head reveal">
           <span className="eyebrow">Nuestras galletas</span>
           <h2 id="catalog-title">Encuentra tu bendición</h2>
-          <p>Tres formas de disfrutar una buena mordida. Todas con arequipe en el centro.</p>
+          <p>Cuatro formas de disfrutar una buena mordida: tres con arequipe en el centro y la clásica de avena.</p>
         </div>
         {products.length === 0 ? (
           <div className="catalog-empty">

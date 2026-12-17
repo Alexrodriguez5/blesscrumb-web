@@ -14,14 +14,14 @@ export function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="eyebrow hero-anim" style={{ '--i': 0 } as React.CSSProperties}>
-            Galletas artesanales · Rellenas de arequipe
+            Galletas artesanales · Arequipe y avena
           </p>
           <h1 id="hero-title" className="hero-title">
             <span className="hero-anim" style={{ '--i': 1 } as React.CSSProperties}>Una miga</span>{' '}
             <span className="hero-anim accent" style={{ '--i': 2 } as React.CSSProperties}>bendita.</span>
           </h1>
           <p className="hero-sub hero-anim" style={{ '--i': 3 } as React.CSSProperties}>
-            Galletas artesanales, rellenas de arequipe y hechas para convertir cualquier momento en algo especial.
+            Galletas artesanales, rellenas de arequipe o de avena, hechas para convertir cualquier momento en algo especial.
           </p>
           <div className="hero-ctas hero-anim" style={{ '--i': 4 } as React.CSSProperties}>
             <a href="#galletas" className="btn">
@@ -33,7 +33,7 @@ export function Hero() {
           </div>
           <ul className="hero-facts hero-anim" style={{ '--i': 5 } as React.CSSProperties} aria-label="Lo que debes saber">
             <li>
-              <strong>3</strong> sabores
+              <strong>4</strong> sabores
             </li>
             <li>
               <strong>Arequipe</strong> en el centro
