@@ -1,0 +1,19 @@
+.stepper {
+  display: inline-grid; grid-template-columns: 44px 3ch 44px; align-items: center; height: 52px;
+  border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); padding: 0 3px;
+}
+.stepper button {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; display: grid; place-items: center;
+  transition: background var(--dur-1), transform var(--dur-1);
+}
+.stepper button:hover:not(:disabled) { background: rgb(28 45 80 / 0.08); }
+.stepper button:active:not(:disabled) { transform: scale(0.9); }
+.stepper button:disabled { opacity: 0.3; cursor: not-allowed; }
+.stepper input {
+  width: 100%; border: 0; background: transparent; text-align: center; font-weight: 700; font-size: 1.05rem;
+  -moz-appearance: textfield; appearance: textfield; padding: 0;
+}
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper-s { height: 40px; grid-template-columns: 36px 3ch 36px; }
+.stepper-s button { width: 34px; height: 34px; }
+.stepper-s input { font-size: 0.95rem; }

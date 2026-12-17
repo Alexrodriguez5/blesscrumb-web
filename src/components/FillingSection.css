@@ -1,0 +1,48 @@
+.filling { overflow: clip; }
+.filling::before {
+  content: ''; position: absolute; inset: 0; opacity: 0.18; pointer-events: none;
+  background: url('/brand/patron-migas-azul.svg') 0 0 / 420px repeat;
+  mask-image: radial-gradient(ellipse at 80% 50%, #000, transparent 70%);
+}
+.filling-grid { position: relative; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.filling-copy { display: grid; gap: 1.3rem; align-content: start; }
+.filling-copy h2 { font-size: var(--step-3); }
+.filling-copy h2 em { font-style: normal; color: var(--dorado); display: block; }
+.filling-lead { font-size: var(--step-1); color: rgb(243 234 214 / 0.88); max-width: 30rem; }
+.filling-lead strong { color: var(--dorado); }
+.filling-legend { list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 0.7rem; color: rgb(243 234 214 / 0.86); }
+.filling-legend li { display: flex; align-items: center; gap: 0.75rem; }
+.dot { width: 26px; height: 26px; border-radius: 50%; flex: none; }
+.dot-out { background: radial-gradient(circle, transparent 46%, #c99551 48%); }
+.dot-in { background: radial-gradient(circle, #a8652c 38%, #c99551 40%, #c99551 58%, transparent 60%); box-shadow: 0 0 0 2px rgb(221 168 63 / 0.5); }
+.filling-cut { border-radius: var(--radius-m); }
+.filling .dev-pending { color: var(--tinta); }
+
+.filling-details { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.8rem, 2vw, 1.6rem); }
+.filling-details li:nth-child(2) { margin-top: 4rem; }
+.filling-details li:nth-child(3) { margin-top: 8rem; }
+.filling-details figure { margin: 0; display: grid; gap: 1rem; }
+.fd-img {
+  position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 6px rgb(221 168 63 / 0.9), 0 30px 50px -20px rgb(0 0 0 / 0.6);
+}
+.fd-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 900ms var(--ease-out); }
+.fd-img:hover img { transform: scale(1.2); }
+.filling-details figcaption { display: grid; gap: 0.2rem; text-align: center; font-size: 0.92rem; color: rgb(243 234 214 / 0.82); }
+.filling-details figcaption strong { color: var(--crema); font-size: 1rem; }
+.fd-fill { color: var(--dorado); font-weight: 600; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fd-img img { animation: fd-parallax linear both; animation-timeline: view(); animation-range: cover; }
+    @keyframes fd-parallax { from { transform: scale(1.22) translateY(-6%); } to { transform: scale(1.22) translateY(6%); } }
+  }
+}
+@media (max-width: 860px) {
+  .filling-grid { grid-template-columns: 1fr; }
+  .filling-details { grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+  .filling-details li:nth-child(2) { margin-top: 1.5rem; }
+  .filling-details li:nth-child(3) { margin-top: 3rem; }
+  .filling-details figcaption { font-size: 0.8rem; }
+  .filling-details figcaption strong { font-size: 0.86rem; }
+}

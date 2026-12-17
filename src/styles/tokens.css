@@ -1,0 +1,60 @@
+@font-face {
+  font-family: 'Caprasimo';
+  src: url('/fonts/caprasimo.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/outfit-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Paleta oficial (manual de marca, pág. 15) */
+  --azul-noche: #1c2d50;
+  --dorado: #dda83f;
+  --crema: #f3ead6;
+  --piedra: #e8e2d7;
+  --chocolate: #5a3522;
+  --caramelo: #b06a2c;
+  --tinta: #131f3a;
+  --frambuesa: #c2475b;
+
+  /* Semánticos */
+  --bg: var(--crema);
+  --fg: var(--azul-noche);
+  --fg-soft: #3b4766; /* azul noche al 85 % sobre crema · 7,9:1 */
+  --line: rgb(28 45 80 / 0.14);
+  --surface: #faf5ea;
+  --focus: #2f6fd6;
+
+  --font-display: 'Caprasimo', 'Cooper Black', Georgia, serif;
+  --font-body: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --step-3: clamp(2.1rem, 1.6rem + 2.4vw, 3.6rem);
+  --step-4: clamp(2.9rem, 1.9rem + 5vw, 6.4rem);
+
+  --radius-s: 12px;
+  --radius-m: 22px;
+  --radius-l: 36px;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --container: 1220px;
+  --header-h: 68px;
+
+  --shadow-soft: 0 1px 2px rgb(19 31 58 / 0.06), 0 8px 24px -8px rgb(19 31 58 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(19 31 58 / 0.06), 0 22px 44px -18px rgb(19 31 58 / 0.35);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 700ms;
+}

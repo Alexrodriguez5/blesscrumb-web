@@ -1,0 +1,60 @@
+.product-card {
+  --disc: var(--azul-noche);
+  background: var(--surface); border-radius: var(--radius-l); overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, var(--shadow-soft);
+  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+}
+.product-card.accent-chocolate { --disc: var(--chocolate); }
+.product-card.accent-piedra { --disc: #d8ccb6; }
+@media (hover: hover) {
+  .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+  .product-card:hover .pc-img { transform: scale(1.06) rotate(-4deg); }
+  .product-card:hover .pc-disc { transform: scale(1.04); }
+}
+.pc-stage { position: relative; aspect-ratio: 1 / 0.98; padding-bottom: 8%; display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(180deg, var(--piedra), var(--surface)); }
+.pc-disc {
+  position: absolute; width: 70%; top: 15%; aspect-ratio: 1; border-radius: 50%; background: var(--disc);
+  transition: transform 700ms var(--ease-out);
+  box-shadow: inset 0 -18px 40px rgb(0 0 0 / 0.18);
+}
+.pc-disc::after { /* aureola */
+  content: ''; position: absolute; left: 24%; right: 24%; top: -13%; height: 10%; border-radius: 50%;
+  border: 5px solid var(--dorado); opacity: 0.95;
+}
+.pc-img {
+  position: relative; width: 66%; height: auto; margin-top: 8%; transition: transform 700ms var(--ease-out);
+  filter: drop-shadow(0 16px 18px rgb(10 16 30 / 0.35)); animation: pc-img-in 500ms var(--ease-out);
+}
+@keyframes pc-img-in { from { opacity: 0; transform: scale(0.94) rotate(6deg); } }
+.pc-badge {
+  position: absolute; left: 1rem; top: 1rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--surface); color: var(--azul-noche); border-radius: 999px; padding: 0.35rem 0.75rem; box-shadow: var(--shadow-soft);
+}
+.pc-badge::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3f8f5a; margin-right: 0.45rem; vertical-align: 1px; }
+.pc-badge.is-out::before { background: var(--frambuesa); }
+.pc-dots { position: absolute; bottom: 0.4rem; display: flex; gap: 0.15rem; }
+.pc-dots button { width: 28px; height: 28px; border: 0; background: transparent; display: grid; place-items: center; padding: 0; }
+.pc-dots button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: rgb(28 45 80 / 0.25); transition: width var(--dur-2) var(--ease-out), background var(--dur-2); }
+.pc-dots button.is-active::before { width: 22px; border-radius: 6px; background: var(--azul-noche); }
+
+.pc-body { padding: 1.4rem clamp(1.2rem, 3vw, 1.7rem) 1.6rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
+.pc-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pc-tags li { font-size: 0.78rem; font-weight: 600; padding: 0.28rem 0.7rem; border-radius: 999px; background: var(--piedra); color: var(--fg-soft); }
+.pc-tags .tag-fill { background: var(--azul-noche); color: var(--crema); }
+.pc-name { font-size: clamp(1.55rem, 2.6vw, 1.9rem); line-height: 1.05; }
+.pc-tagline { font-weight: 600; color: var(--chocolate); }
+.pc-desc { color: var(--fg-soft); font-size: 0.98rem; }
+.pc-price-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: auto; padding-top: 0.6rem; flex-wrap: wrap; min-height: 3rem; }
+.pc-price { font-weight: 700; font-size: 1.6rem; color: var(--azul-noche); letter-spacing: -0.01em; }
+.pc-price span { font-size: 0.85rem; font-weight: 500; color: var(--fg-soft); }
+.pc-price.is-pending { font-size: 1rem; color: var(--fg-soft); font-weight: 600; }
+.pc-incart {
+  display: inline-flex; align-items: center; gap: 0.35rem; border: 0; background: #e5efe6; color: #24563a;
+  font-weight: 600; font-size: 0.85rem; padding: 0.4rem 0.75rem; border-radius: 999px; animation: pc-pop 400ms var(--ease-spring);
+}
+@keyframes pc-pop { from { transform: scale(0.6); opacity: 0; } }
+.pc-actions { display: flex; gap: 0.6rem; }
+.pc-add { flex: 1; }
+.pc-add.is-added { --btn-bg: #2f6b47; }
+.pc-why { font-size: 0.86rem; color: var(--fg-soft); }

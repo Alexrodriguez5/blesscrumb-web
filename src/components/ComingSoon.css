@@ -1,0 +1,16 @@
+.soon { padding-block: clamp(2.5rem, 6vw, 4rem); }
+.soon-inner {
+  display: grid; grid-template-columns: minmax(220px, 0.8fr) 2fr; gap: 1.5rem 3rem; align-items: center;
+  border: 1.5px dashed rgb(28 45 80 / 0.25); border-radius: var(--radius-l); padding: clamp(1.4rem, 3vw, 2.2rem);
+}
+.soon h2 { font-size: var(--step-2); }
+.soon-inner > div > p { color: var(--fg-soft); margin-top: 0.4rem; font-size: 0.96rem; }
+.soon-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; }
+.soon-list li { display: grid; justify-items: center; gap: 0.25rem; text-align: center; padding: 0.9rem 0.4rem; border-radius: var(--radius-m); background: var(--surface); opacity: 0.88; }
+.soon-list img { width: 40px; height: 40px; opacity: 0.85; }
+.soon-list span { font-weight: 600; font-size: 0.92rem; }
+.soon-list small { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-soft); }
+@media (max-width: 900px) {
+  .soon-inner { grid-template-columns: 1fr; }
+  .soon-list { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+}
